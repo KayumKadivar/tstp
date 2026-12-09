@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 700px;
+            max-width: 100%;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 8px 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #dbe7f3;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .label {
+            text-align: left;
+            font-weight: bold;
+            width: 180px;
+        }
+
+        .value {
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .score {
+            font-weight: bold;
+        }
+
+        .up {
+            color: #008000;
+            font-weight: bold;
+        }
+
+        .down {
+            color: #d60000;
+            font-weight: bold;
+        }
+
+        .same {
+            color: #555;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p>
+        This is to inform you that
+        <strong>{{ student_name }}</strong>
+        has successfully completed
+        <strong>{{ test_name }}</strong>.
+    </p>
+
+    <!-- Current Test Summary -->
+
+    <table>
+        <tr>
+            <th colspan="2">Student Details</th>
+            <th colspan="2">Current Test Summary</th>
+        </tr>
+
+        <tr>
+            <td class="label">Student Name</td>
+            <td class="value">{{ student_name }}</td>
+
+            <td class="label">Total Score</td>
+            <td class="score">{{ total_score }}/1600</td>
+        </tr>
+
+        <tr>
+            <td class="label">Email</td>
+            <td class="value">{{ student_email }}</td>
+
+            <td class="label">Math Score</td>
+            <td class="score">{{ math_score }}</td>
+        </tr>
+
+        <tr>
+            <td class="label">Test Name</td>
+            <td class="value">{{ test_name }}</td>
+
+            <td class="label">English Score</td>
+            <td class="score">{{ english_score }}</td>
+        </tr>
+
+        <tr>
+            <td class="label">Completed On</td>
+            <td class="value">{{ completed_on }}</td>
+
+            <td class="label">Score</td>
+            <td class="score">{{ total_score }}</td>
+        </tr>
+
+        <tr>
+            <td class="label"></td>
+            <td></td>
+
+            <td class="label">Performance</td>
+            <td>
+                {% if latest_change == None %}
+
+                    <span class="same">
+                        First Test
+                    </span>
+
+                {% elif latest_change == 0 %}
+
+                    <span class="same">
+                        No Change
+                    </span>
+
+                {% elif latest_improved %}
+
+                    <span class="up">
+                        ▲ Improved (+{{ latest_change }})
+                    </span>
+
+                {% else %}
+
+                    <span class="down">
+                        ▼ Declined (-{{ latest_change }})
+                    </span>
+
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <!-- Previous Test Comparison -->
+
+    {% if comparison_data %}
+
+    <table>
+        <tr>
+            <th colspan="7">
+                Previous 3 Test Comparison
+            </th>
+        </tr>
+
+        <tr>
+            <th>Test Name</th>
+            <th>Date</th>
+            <th>Total Score</th>
+            <th>Math</th>
+            <th>English</th>
+            <th>Score</th>
+            <th>Comparison</th>
+        </tr>
+
+        {% for test in comparison_data %}
+
+        <tr>
+            <td>{{ test.test_name }}</td>
+
+            <td>{{ test.date }}</td>
+
+            <td>
+                <strong>{{ test.total_score }}/1600</strong>
+            </td>
+
+            <td>{{ test.math_score }}</td>
+
+            <td>{{ test.english_score }}</td>
+
+            <td>
+                <strong>{{ test.total_score }}</strong>
+            </td>
+
+            <td>
+                {% if test.difference == None %}
+
+                    <span class="same">-</span>
+
+                {% elif test.difference == 0 %}
+
+                    <span class="same">
+                        No Change
+                    </span>
+
+                {% elif test.is_improved %}
+
+                    <span class="up">
+                        ▲ Improved (+{{ test.difference }})
+                    </span>
+
+                {% else %}
+
+                    <span class="down">
+                        ▼ Dropped (-{{ test.difference }})
+                    </span>
+
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+    {% endif %}
+
+    <!-- Footer -->
+
+    <div class="footer">
+        Regards,<br>
+        <strong>The Smart Test Prep Team</strong>
+    </div>
+
+</body>
+</html>

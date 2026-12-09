@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+    TSTP Student Performance Report - {{ student_name }}
+</title>
+
+
+<style>
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+@page {
+
+    size: A4;
+
+    margin: 0;
+}
+
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+body {
+
+    margin: 0;
+
+    padding: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: #172033;
+
+    background: white;
+
+    font-size: 10px;
+
+}
+
+
+.page {
+
+    width: 210mm;
+
+    min-height: 297mm;
+
+    padding:
+        12mm
+        12mm
+        14mm;
+
+    position: relative;
+
+    page-break-after: always;
+
+}
+
+
+.page:last-child {
+
+    page-break-after: auto;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+    background: #0d1730;
+
+    color: white;
+
+    border-radius:
+        0
+        0
+        18px
+        18px;
+
+    padding:
+        18px
+        20px
+        24px;
+
+}
+
+
+.brand {
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+}
+
+
+.brand span {
+
+    color: #ff7a18;
+
+}
+
+
+.eyebrow {
+
+    margin-top: 25px;
+
+    color: #ff7a18;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    font-size: 9px;
+
+}
+
+
+h1 {
+
+    margin:
+        7px
+        0
+        7px;
+
+    font-size: 28px;
+
+    line-height: 1.05;
+
+    color: white;
+
+}
+
+
+.meta {
+
+    color: #c7cfdd;
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================================
+   SCORE CARDS
+========================================================= */
+
+.score-row {
+
+    display: grid;
+
+    grid-template-columns:
+        1.35fr
+        1fr
+        1fr;
+
+    gap: 12px;
+
+    margin-top: -18px;
+
+    position: relative;
+
+    z-index: 2;
+
+    padding:
+        0
+        14px;
+
+}
+
+
+.score-card {
+
+    background: white;
+
+    border:
+        1px solid
+        #e2e6ec;
+
+    border-radius: 15px;
+
+    padding: 15px;
+
+    box-shadow:
+        0
+        5px
+        15px
+        rgba(
+            18,
+            32,
+            58,
+            .07
+        );
+
+}
+
+
+.score-card.total {
+
+    border-color:
+        #ffd6bd;
+
+}
+
+
+.label {
+
+    color: #667085;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    letter-spacing: .8px;
+
+}
+
+
+.score {
+
+    font-size: 26px;
+
+    font-weight: 900;
+
+    margin:
+        7px
+        0
+        6px;
+
+    color: #172033;
+
+}
+
+
+.score span {
+
+    font-size: 11px;
+
+    color: #667085;
+
+    font-weight: 700;
+
+}
+
+
+.bar {
+
+    height: 5px;
+
+    background: #edf0f4;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+
+.bar i {
+
+    display: block;
+
+    height: 100%;
+
+    background: #ff7a18;
+
+    border-radius: 10px;
+
+}
+
+
+.pct {
+
+    color: #172033;
+
+    font-size: 9px;
+
+    margin-top: 5px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   TITLES
+========================================================= */
+
+.section-title {
+
+    margin:
+        23px
+        0
+        10px;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-end;
+
+}
+
+
+.section-title h2 {
+
+    margin: 0;
+
+    font-size: 17px;
+
+    line-height: 1.05;
+
+    color: #13213b;
+
+}
+
+
+.section-title small {
+
+    color: #8b95a7;
+
+    letter-spacing: 1px;
+
+    font-size: 7px;
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================================
+   PANELS
+========================================================= */
+
+.two-col {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 12px;
+
+}
+
+
+.panel {
+
+    border:
+        1px solid
+        #e2e6ec;
+
+    border-radius: 14px;
+
+    padding: 12px;
+
+    background: white;
+
+}
+
+
+/* =========================================================
+   SECTION PERFORMANCE
+========================================================= */
+
+.performance-list .row {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        45px
+        60px;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding:
+        7px
+        0;
+
+    border-bottom:
+        1px solid
+        #edf0f4;
+
+}
+
+
+.performance-list .row:last-child {
+
+    border-bottom: 0;
+
+}
+
+
+.mini-bar {
+
+    height: 5px;
+
+    background: #eef1f5;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+}
+
+
+.mini-bar i {
+
+    display: block;
+
+    height: 100%;
+
+    background: #ff7a18;
+
+    border-radius: 8px;
+
+}
+
+
+.muted {
+
+    color: #172033;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+th {
+
+    text-align: left;
+
+    background: #eef3fb;
+
+    color: #263a5b;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    padding: 7px;
+
+}
+
+
+td {
+
+    padding: 7px;
+
+    border-bottom:
+        1px solid
+        #e7eaf0;
+
+    font-size: 8px;
+
+    color: #172033;
+
+    vertical-align: middle;
+
+}
+
+
+.center {
+
+    text-align: center;
+
+}
+
+
+/* =========================================================
+   METRICS
+========================================================= */
+
+.metrics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 9px;
+
+    margin-bottom: 9px;
+
+}
+
+
+.metric {
+
+    border:
+        1px solid
+        #e3e7ed;
+
+    border-radius: 12px;
+
+    padding: 11px;
+
+    min-height: 66px;
+
+}
+
+
+.metric .value {
+
+    font-size: 19px;
+
+    font-weight: 900;
+
+    margin-bottom: 4px;
+
+    color: #172033;
+
+}
+
+
+.metric .name {
+
+    color: #737f93;
+
+    font-size: 8px;
+
+}
+
+
+.metric.alert {
+
+    background: #fff8f5;
+
+    border-color:
+        #ffd9ca;
+
+}
+
+
+.metric.alert .value {
+
+    color: #ff6b22;
+
+}
+
+
+/* =========================================================
+   NAVIGATION FLOW
+========================================================= */
+
+.navigation-table {
+
+    font-size: 8px;
+
+}
+
+
+.navigation-table th {
+
+    white-space: nowrap;
+
+}
+
+
+.navigation-table td {
+
+    white-space: nowrap;
+
+}
+
+
+.navigation-table td:first-child {
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   TOPIC PERFORMANCE
+========================================================= */
+
+.topic-performance-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 14px;
+
+}
+
+
+.topic-performance-card {
+
+    border:
+        1px solid
+        #e0e5ec;
+
+    border-radius: 15px;
+
+    padding: 14px;
+
+    background: white;
+
+    page-break-inside: avoid;
+
+}
+
+
+.topic-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+
+    padding-bottom: 8px;
+
+    border-bottom:
+        1px solid
+        #edf0f4;
+
+}
+
+
+.topic-card-title {
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+    color: #172033;
+
+}
+
+
+.topic-card-subtitle {
+
+    font-size: 9px;
+
+    color: #667085;
+
+    margin-top: 3px;
+
+}
+
+
+.topic-total {
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    color: #172033;
+
+}
+
+
+/* =========================================================
+   DONUT
+========================================================= */
+
+.topic-chart-wrapper {
+
+    width: 145px;
+
+    height: 145px;
+
+    position: relative;
+
+    margin:
+        13px
+        auto
+        10px;
+
+}
+
+
+.topic-donut {
+
+    width: 145px;
+
+    height: 145px;
+
+    display: block;
+
+}
+
+
+.topic-donut-center {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.topic-donut-center strong {
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    color: #172033;
+
+}
+
+
+.topic-donut-center span {
+
+    margin-top: 5px;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    color: #667085;
+
+}
+
+
+/* =========================================================
+   TOPIC LEGEND
+========================================================= */
+
+.topic-legend {
+
+    border-top:
+        1px solid
+        #edf0f4;
+
+    padding-top: 8px;
+
+}
+
+
+.topic-legend-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+
+    padding:
+        4px
+        0;
+
+    border-bottom:
+        1px solid
+        #f0f2f5;
+
+}
+
+
+.topic-legend-row:last-child {
+
+    border-bottom: 0;
+
+}
+
+
+.topic-legend-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    min-width: 0;
+
+}
+
+
+.topic-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+}
+
+
+.topic-name {
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    color: #172033;
+
+    max-width: 115px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+}
+
+
+.topic-status {
+
+    font-size: 7px;
+
+    color: #8a94a6;
+
+    text-transform: uppercase;
+
+}
+
+
+.topic-count {
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    color: #172033;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+    position: absolute;
+
+    left: 12mm;
+
+    right: 12mm;
+
+    bottom: 7mm;
+
+    border-top:
+        1px solid
+        #edf0f4;
+
+    padding-top: 6px;
+
+    color: #8c96a7;
+
+    font-size: 7px;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty {
+
+    color: #8c96a7;
+
+    text-align: center;
+
+    padding: 15px;
+
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+
+    body {
+
+        background: white;
+
+    }
+
+    .page {
+
+        page-break-after: always;
+
+    }
+
+    .page:last-child {
+
+        page-break-after: auto;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================================
+     PAGE 1
+========================================================= -->
+
+<section class="page">
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <div class="brand">
+
+            TSTP
+            <span>
+                Test Preparation
+            </span>
+
+        </div>
+
+
+        <div class="eyebrow">
+
+            TEST RESULTS
+
+        </div>
+
+
+        <h1>
+
+            Student Performance
+            <br>
+            Report
+
+        </h1>
+
+
+        <div class="meta">
+
+            {{ student_name }}
+
+            &nbsp; · &nbsp;
+
+            {{ test_name }}
+
+            &nbsp; · &nbsp;
+
+            {{ test_date }}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SCORE
+    ====================================================== -->
+
+    <div class="score-row">
+
+
+        <div class="score-card total">
+
+            <div class="label">
+
+                TOTAL SCORE
+
+            </div>
+
+
+            <div class="score">
+
+                {{ total_score }}
+
+                <span>
+                    /{{ total_max_score }}
+                </span>
+
+            </div>
+
+
+            <div class="bar">
+
+                <i
+                    style="
+                        width:
+                        {{ total_percentage }}%;
+                    "
+                ></i>
+
+            </div>
+
+
+            <div class="pct">
+
+                {{ total_percentage }}%
+
+            </div>
+
+        </div>
+
+
+        {% for subject in subjects %}
+
+        <div class="score-card">
+
+            <div class="label">
+
+                {{ subject.name|upper }}
+
+            </div>
+
+
+            <div class="score">
+
+                {{ subject.score }}
+
+                <span>
+                    /{{ subject.max_score }}
+                </span>
+
+            </div>
+
+
+            <div class="bar">
+
+                <i
+                    style="
+                        width:
+                        {{ subject.percentage }}%;
+                    "
+                ></i>
+
+            </div>
+
+
+            <div class="pct">
+
+                {{ subject.percentage }}%
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================================
+         SECTION PERFORMANCE
+    ====================================================== -->
+
+    <div class="section-title">
+
+        <h2>
+            Section Performance
+        </h2>
+
+        <small>
+            ACCURACY &amp; TIME SNAPSHOT
+        </small>
+
+    </div>
+
+
+    <div class="two-col">
+
+
+        <!-- LEFT -->
+
+        <div class="panel performance-list">
+
+
+            {% for section in sections %}
+
+            <div class="row">
+
+                <div>
+
+                    <strong>
+
+                        {{ section.subject_name }}
+
+                    </strong>
+
+                    ·
+
+                    {{ section.section_name }}
+
+                </div>
+
+
+                <div class="muted">
+
+                    {{ section.correct }}
+                    /
+                    {{ section.total_questions }}
+
+                </div>
+
+
+                <div class="mini-bar">
+
+                    <i
+                        style="
+                            width:
+                            {{ section.accuracy }}%;
+                        "
+                    ></i>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty">
+
+                No section data available.
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- RIGHT -->
+
+        <div class="panel">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Section
+                        </th>
+
+                        <th class="center">
+                            Correct
+                        </th>
+
+                        <th class="center">
+                            Incorrect
+                        </th>
+
+                        <th class="center">
+                            Time
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for section in sections %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ section.subject_name }}
+                            ·
+                            {{ section.section_name }}
+
+                        </td>
+
+
+                        <td class="center">
+
+                            {{ section.correct }}
+
+                        </td>
+
+
+                        <td class="center">
+
+                            {{ section.incorrect }}
+
+                        </td>
+
+
+                        <td class="center">
+
+                            {{ section.section_time }}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="empty"
+                        >
+
+                            No section data available.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         BEHAVIOR
+    ====================================================== -->
+
+    <div class="section-title">
+
+        <h2>
+            Behavior &amp; Navigation Overview
+        </h2>
+
+        <small>
+            HOW THE TEST WAS TAKEN
+        </small>
+
+    </div>
+
+
+    <div class="metrics">
+
+
+        <div class="metric">
+
+            <div class="value">
+
+                {{ unique_questions }}
+
+            </div>
+
+            <div class="name">
+
+                Unique Questions
+
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="value">
+
+                {{ avg_visits }}
+
+            </div>
+
+            <div class="name">
+
+                Avg Visits / Question
+
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="value">
+
+                {{ avg_time_question }}s
+
+            </div>
+
+            <div class="name">
+
+                Avg Time / Question
+
+            </div>
+
+        </div>
+
+
+        <div class="metric alert">
+
+            <div class="value">
+
+                {{ total_idle_time }}
+
+            </div>
+
+            <div class="name">
+
+                Total Idle Time
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="metrics">
+
+
+        <div class="metric">
+
+            <div class="value">
+
+                {{ total_navigations }}
+
+            </div>
+
+            <div class="name">
+
+                Total Navigations
+
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="value">
+
+                {{ sequential_moves }}
+
+            </div>
+
+            <div class="name">
+
+                Sequential Moves
+
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="value">
+
+                {{ jump_moves }}
+
+            </div>
+
+            <div class="name">
+
+                Jump Moves
+
+            </div>
+
+        </div>
+
+
+        <div class="metric alert">
+
+            <div class="value">
+
+                {{ total_revisits }}
+
+            </div>
+
+            <div class="name">
+
+                Total Revisits
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+ <!-- =====================================================
+         NAVIGATION FLOW
+    ====================================================== -->
+
+    <div class="section-title">
+
+        <h2>
+
+            Navigation Flow
+
+        </h2>
+
+        <small>
+
+            QUESTION MOVEMENT
+
+        </small>
+
+    </div>
+
+
+    <div class="panel">
+
+
+        <table class="navigation-table">
+
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Navigation Flow
+                    </th>
+
+                    <th class="center">
+                        Steps
+                    </th>
+
+                    <th class="center">
+                        Unique
+                    </th>
+
+                    <th class="center">
+                        Revisits
+                    </th>
+
+                    <th class="center">
+                        Review
+                    </th>
+
+                    <th class="center">
+                        Total Time
+                    </th>
+
+                    <th class="center">
+                        Idle
+                    </th>
+
+                    <th class="center">
+                        Avg/Step
+                    </th>
+
+                    <th class="center">
+                        Next
+                    </th>
+
+                    <th class="center">
+                        Prev
+                    </th>
+
+                    <th class="center">
+                        Jump
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+                {% for section in sections %}
+
+
+                <tr>
+
+
+                    <td>
+
+                        {{ section.subject_name }}
+
+                        -
+
+                        {{ section.section_name }}
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.total_steps }}
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.unique_questions }}
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.revisits }}
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.review_visits }}
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.total_time }}
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.idle_time }}
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.avg_time }}s
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.next }}
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.previous }}
+
+                    </td>
+
+
+                    <td class="center">
+
+                        {{ section.navigation.jump }}
+
+                    </td>
+
+
+                </tr>
+
+
+                {% empty %}
+
+
+                <tr>
+
+                    <td
+                        colspan="11"
+                        class="empty"
+                    >
+
+                        No navigation flow data available.
+
+                    </td>
+
+                </tr>
+
+
+                {% endfor %}
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <div class="footer">
+
+        <span>
+
+            TSTP · Test Preparation &amp;
+            Student Analytics
+
+        </span>
+
+        <span>
+
+            Student Performance Report
+
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     PAGE 2
+========================================================= -->
+
+<section class="page">
+
+
+    <div
+        class="section-title"
+        style="margin-top:0"
+    >
+
+        <h2>
+
+            Performance Insights
+
+        </h2>
+
+        <small>
+
+            TOPIC-WISE PERFORMANCE
+
+        </small>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOPIC-WISE CIRCULAR GRAPHS
+    ====================================================== -->
+
+    <div class="topic-performance-grid">
+
+
+        {% for section in sections %}
+
+
+        <div class="topic-performance-card">
+
+
+            <!-- HEADER -->
+
+            <div class="topic-card-header">
+
+                <div>
+
+                    <div class="topic-card-title">
+
+                        {{ section.subject_name }}
+
+                    </div>
+
+
+                    <div class="topic-card-subtitle">
+
+                        {{ section.section_name }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="topic-total">
+
+                    {{ section.topic_total }}
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 DONUT
+            ================================================== -->
+
+            {% if section.topic_total %}
+
+
+            <div class="topic-chart-wrapper">
+
+
+                <svg
+                    class="topic-donut"
+                    viewBox="0 0 76 76"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+
+                    <!-- BACKGROUND -->
+
+                    <circle
+                        cx="38"
+                        cy="38"
+                        r="31"
+                        fill="none"
+                        stroke="#edf0f4"
+                        stroke-width="8"
+                    ></circle>
+
+
+                    <!-- =================================================
+                         TOPIC SEGMENTS
+                    ================================================== -->
+
+                    {% for segment in section.topic_segments %}
+
+
+                    <circle
+                        cx="38"
+                        cy="38"
+                        r="31"
+                        fill="none"
+                        stroke="{{ segment.color }}"
+                        stroke-width="8"
+                        stroke-linecap="butt"
+                        stroke-dasharray="
+                            {{ segment.length }}
+                            {{ ring_circumference }}
+                        "
+                        stroke-dashoffset="
+                            {{ segment.offset }}
+                        "
+                        transform="
+                            rotate(-90 38 38)
+                        "
+                    ></circle>
+
+
+                    {% endfor %}
+
+
+                    <!-- WHITE CENTER -->
+
+                    <circle
+                        cx="38"
+                        cy="38"
+                        r="25"
+                        fill="white"
+                    ></circle>
+
+
+                </svg>
+
+
+                <div class="topic-donut-center">
+
+                    <strong>
+
+                        {{ section.correct }}
+
+                    </strong>
+
+                    <span>
+
+                        Correct
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 TOPIC LEGEND
+            ================================================== -->
+
+            <div class="topic-legend">
+
+
+                {% for segment in section.topic_segments %}
+
+
+                <div class="topic-legend-row">
+
+
+                    <div class="topic-legend-left">
+
+
+                        <span
+                            class="topic-dot"
+                            style="
+                                background:
+                                {{ segment.color }};
+                            "
+                        ></span>
+
+
+                        <span class="topic-name">
+
+                            {{ segment.topic }}
+
+                        </span>
+
+
+                        <span class="topic-status">
+
+                            {{ segment.status }}
+
+                        </span>
+
+
+                    </div>
+
+
+                    <div class="topic-count">
+
+                        {{ segment.count }}
+
+                    </div>
+
+
+                </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="empty">
+
+                No topic performance data available.
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+        {% empty %}
+
+
+        <div class="empty">
+
+            No section performance data available.
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+   
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <div class="footer">
+
+        <span>
+
+            TSTP · Test Preparation &amp;
+            Student Analytics
+
+        </span>
+
+        <span>
+
+            Student Performance Report
+
+        </span>
+
+    </div>
+
+
+</section>
+
+
+</body>
+
+</html>
